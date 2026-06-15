@@ -101,7 +101,7 @@ export const projects: Project[] = [
     slug: "graider",
     title: "Graider",
     url: "https://graider.vercel.app/",
-    tagline: "Grading at the speed of a classroom",
+    tagline: "Grading at the speed of AI",
     year: "2026",
     category: "platform",
     excerpt:
