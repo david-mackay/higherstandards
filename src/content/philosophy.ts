@@ -4,49 +4,47 @@ export type Principle = {
   summary: string;
   body: string;
 };
-
 export const principles: Principle[] = [
   {
     id: "restraint",
-    title: "Restraint is the hardest feature",
-    summary: "Every screen earns its pixels.",
-    body: "Software teams are rewarded for adding. Users are punished by it. I start by asking what can be removed — not what can be shipped next. Letters with Love deliberately omits read receipts, typing indicators, and engagement hooks because those features would betray the product's promise. Restraint isn't minimalism for aesthetics; it's alignment between what you say you build and what the interface actually allows.",
+    title: "Leave room",
+    summary: "What can we remove?",
+    body: "Read receipts would be easy to add to Luv Lettrs. They would also make it harder to open a letter, sit with it for a few days and reply when the words come. That space belongs to the reader.",
   },
   {
     id: "workflow",
-    title: "Design for the real workflow",
-    summary: "Observe first. Prototype second.",
-    body: "When I watched my mom grade papers, she worked through a stack at a time. That became the starting point for Graider. With Shh!, I had a different question. How do you keep a whole room playing when only one person is holding the phone?",
+    title: "Watch the work",
+    summary: "Where does the job really start?",
+    body: "My mom grades papers in stacks. Starting with a single digital question would have missed half the job. Graider lets a teacher start with the papers already on the desk.",
   },
   {
     id: "honesty",
-    title: "Interfaces should tell the truth",
-    summary: "Especially about time and state.",
-    body: "Async work is everywhere: grading jobs, scheduled letters, background sync. Users deserve to know what is happening, what failed, and what they can do about it. I separate preview from commit, surface progress without theater, and never pretend something is instant when it isn't. Trust compounds in small moments — a spinner that matches reality, a confirmation that shows exactly what will change.",
+    title: "Show progress",
+    summary: "What is happening right now?",
+    body: "A letter that takes two hours to arrive needs a place to spend those two hours. The outbox in Luv Lettrs shows the sender how long is left on the journey.",
   },
   {
     id: "voice",
-    title: "Voice is part of the system",
-    summary: "Copy is not decoration.",
-    body: "The welcome letter in Letters with Love is not marketing fluff — it sets the contract for how the product speaks. Error messages, empty states, onboarding kickers: these are design decisions with the same weight as color and spacing. I write copy that sounds like a person who respects your time, not a brand trying to be your friend. Warmth and precision are not opposites.",
+    title: "Write for the moment",
+    summary: "What needs to be said?",
+    body: "The welcome letter in Luv Lettrs can take its time. The cue to pass the phone in Shh! has to land in a glance. The same person might use both apps in the same evening.",
   },
   {
     id: "craft",
-    title: "Craft over churn",
-    summary: "Fewer projects, held to a higher bar.",
-    body: "Higher Standards is not a volume shop. I take on work where the details matter — where a paper style, a sheet animation, or a grading checkpoint can change whether someone trusts the product. That means attention to detail in unglamorous work: schema design, worker health checks, the third pass on spacing. Quality is a series of small, uncelebrated decisions that add up.",
+    title: "Make room for judgement",
+    summary: "Who gets the last word?",
+    body: "A mark on a paper matters to the student receiving it. In Graider the teacher can revisit the original answer, adjust the points and explain the decision in their own words.",
   },
   {
     id: "native",
-    title: "Native feel is earned",
-    summary: "Platform conventions exist for a reason.",
-    body: "A teacher reviewing a stack of papers needs time to double-check a grade. A player racing the clock in Shh! needs to move on to the next card without breaking eye contact for long. I design each interaction around how much attention the person can spare.",
+    title: "Respect attention",
+    summary: "Where should someone be looking?",
+    body: "In Shh! most of the action happens across the table. A clue giver needs to glance down for the next word and look straight back at their friends. That sets the size of the type and the placement of the controls.",
   },
 ];
-
 export const studioStatement = {
   headline: "Software should know what it is for.",
-  lead: "Higher Standards is a studio for products that need more than a template — mobile apps, commerce flows, educator tools, and brand-forward web experiences. We embed with your team, understand what you actually need, push back on feature bloat, and build bespoke software that executes efficiently. Your users get something effortless — where the interface and the intent stay in conversation.",
+  lead: "I’m David Mackay, founder of Higher Standards. I build mobile apps, customer portals and internal tools for teams that have outgrown spreadsheets and group chats.",
   closing:
-    "We work with founders and small teams on products where the details matter. If that sounds like yours, we'd like to hear about it.",
+    "What takes your team longer than it should? Send me an example and we can talk through it.",
 };

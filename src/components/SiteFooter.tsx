@@ -8,7 +8,7 @@ export function SiteFooter() {
         <div>
           <p className="font-serif text-xl text-ink">Higher Standards</p>
           <p className="mt-1 max-w-sm text-sm leading-relaxed text-stone-600">
-            A Thoughtful Product Design Studio.
+            Software design and development in Kingston, Jamaica.
           </p>
         </div>
 

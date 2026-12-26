@@ -1,127 +1,103 @@
 "use client";
-
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import type { ProjectBeat } from "@/content/projects";
-import { SectionLabel } from "@/components/SectionLabel";
+import { useState } from "react";
+import type { Project } from "@/content/projects";
 
-function WalkthroughBeat({
-  beat,
-  index,
-  accentColor,
-}: {
-  beat: ProjectBeat;
-  index: number;
-  accentColor: string;
-}) {
-  const ref = useRef<HTMLElement>(null);
-  const [visible, setVisible] = useState(false);
-  const imageFirst = index % 2 === 0;
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2, rootMargin: "0px 0px -10% 0px" },
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
+export function ProjectWalkthrough({ project: p }: { project: Project }) {
+  const [selected, select] = useState(0);
+  const screen = p.beats[selected];
   return (
-    <article
-      ref={ref}
-      className={`grid items-center gap-10 transition-all duration-700 lg:grid-cols-2 lg:gap-16 ${
-        visible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
-      }`}
-    >
-      <div
-        className={`${imageFirst ? "lg:order-1" : "lg:order-2"} flex justify-center`}
-      >
-        <div className="relative">
-          <div
-            className="absolute -inset-6 rounded-full opacity-30 blur-3xl"
-            style={{ backgroundColor: accentColor }}
-            aria-hidden
-          />
-          <div className="relative rounded-[2.75rem] border border-stone-300/80 bg-stone-900 p-2 shadow-[0_24px_80px_-12px_rgba(28,25,23,0.35)]">
-            <Image
-              src={beat.image}
-              alt={beat.alt}
-              width={430}
-              height={932}
-              className="h-auto w-[min(100%,280px)] rounded-[2.25rem] sm:w-[300px]"
-              sizes="(max-width: 640px) 280px, 300px"
-              priority={index === 0}
-            />
-          </div>
-        </div>
-      </div>
-
-      <div className={imageFirst ? "lg:order-2" : "lg:order-1"}>
-        <p className="font-mono text-xs text-stone-400">{beat.eyebrow}</p>
-        <h3 className="mt-3 font-serif text-2xl leading-snug text-ink lg:text-3xl">
-          {beat.title}
-        </h3>
-        <p className="mt-5 text-base leading-[1.8] text-stone-600 lg:text-lg">
-          {beat.body}
+    <section className="case-grid">
+      <div className="case-copy">
+        <p
+          className="font-mono text-xs tracking-wide"
+          style={{ color: p.color }}
+        >
+          {p.category}
         </p>
-        {beat.detail ? (
-          <p className="mt-4 border-l-2 border-stone-200 pl-4 text-sm leading-relaxed text-stone-500">
-            {beat.detail}
-          </p>
-        ) : null}
+        <h1 className="mt-5 text-balance font-serif text-[clamp(2.9rem,5vw,4.6rem)] leading-[1.04] tracking-[-.04em]">
+          {p.title}
+        </h1>
+        <p className="mt-5 max-w-lg text-lg leading-relaxed text-stone-600">
+          {p.hero}
+        </p>
+        {p.links.length > 0 && (
+          <div className="mt-6 flex flex-wrap gap-3">
+            {p.links.map((link) => (
+              <a
+                className="inline-flex items-center gap-3 rounded-full border border-stone-300 px-5 py-3 text-sm font-medium first:border-transparent first:bg-ink first:text-parchment hover:underline"
+                key={link.url}
+                href={link.url}
+                rel="noreferrer"
+                target="_blank"
+              >
+                {link.label}
+                <span aria-hidden>↗</span>
+              </a>
+            ))}
+          </div>
+        )}
       </div>
-    </article>
-  );
-}
-
-export function ProjectWalkthrough({
-  beats,
-  accentColor,
-  intro,
-}: {
-  beats: ProjectBeat[];
-  accentColor: string;
-  intro: string;
-}) {
-  if (beats.length === 0) return null;
-
-  return (
-    <section className="border-b border-stone-200 bg-gradient-to-b from-white/50 to-parchment py-20 lg:py-28">
-      <div className="mx-auto max-w-6xl px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <SectionLabel>Walkthrough</SectionLabel>
-          <h2 className="mt-3 font-serif text-3xl text-ink lg:text-4xl">
-            See how the details add up
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-stone-600 lg:text-lg">
-            {intro}
-          </p>
-        </div>
-
-        <div className="relative mt-16 space-y-24 lg:mt-20 lg:space-y-32">
-          <div
-            className="absolute left-4 top-0 hidden h-full w-px bg-stone-200 lg:left-1/2 lg:block"
-            aria-hidden
+      <div className="case-stage" style={{ backgroundColor: p.backdrop }}>
+        <div className="relative">
+          <Image
+            unoptimized
+            key={screen.image}
+            src={screen.image}
+            alt={screen.alt}
+            className="case-phone"
+            width={660}
+            height={1435}
+            loading="eager"
           />
-          {beats.map((beat, index) => (
-            <WalkthroughBeat
-              key={beat.eyebrow}
-              beat={beat}
-              index={index}
-              accentColor={accentColor}
-            />
-          ))}
         </div>
+        <div className="stage-nav">
+          <button
+            aria-label="Previous screen"
+            onClick={() =>
+              select((selected + p.beats.length - 1) % p.beats.length)
+            }
+          >
+            ←
+          </button>
+          <span className="font-mono text-xs tabular-nums" aria-live="polite">
+            {selected + 1} / {p.beats.length} · {screen.title}
+          </span>
+          <button
+            aria-label="Next screen"
+            onClick={() => select((selected + 1) % p.beats.length)}
+          >
+            →
+          </button>
+        </div>
+      </div>
+      <div
+        className="case-steps"
+        role="group"
+        aria-label="Explore product screens"
+      >
+        {p.beats.map((beat, i) => (
+          <button
+            key={beat.image}
+            onClick={() => select(i)}
+            aria-pressed={i === selected}
+            className="case-step"
+            style={{ borderColor: i === selected ? p.color : undefined }}
+          >
+            <span className="pt-1 font-mono text-xs" style={{ color: p.color }}>
+              0{i + 1}
+            </span>
+            <span>
+              <span className="block font-serif text-xl">{beat.title}</span>
+              <span className="mt-1 block text-[15px] leading-relaxed text-stone-600">
+                {beat.body}
+              </span>
+            </span>
+            <span aria-hidden className="text-xl" style={{ color: p.color }}>
+              {i === selected ? "●" : "○"}
+            </span>
+          </button>
+        ))}
       </div>
     </section>
   );

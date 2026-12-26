@@ -23,9 +23,9 @@ export default function HomePage() {
           aria-hidden
         />
 
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 pb-24 pt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)] lg:gap-20 lg:px-8 lg:pb-32 lg:pt-28">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 pb-14 pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)] lg:gap-20 lg:px-8 lg:pb-16 lg:pt-14">
           <div className="animate-fade-up max-w-3xl">
-            <SectionLabel>Software design studio</SectionLabel>
+            <SectionLabel>Kingston, Jamaica · Software design</SectionLabel>
             <h1 className="mt-6 font-serif text-4xl leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-6xl">
               {studioStatement.headline}
             </h1>
@@ -35,16 +35,16 @@ export default function HomePage() {
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <Link
-                href="/work"
+                href="#contact"
                 className="inline-flex items-center rounded-full bg-ink px-6 py-3 text-sm font-medium text-parchment transition hover:bg-accent"
               >
-                Explore work
+                Discuss a project
               </Link>
               <Link
-                href="/philosophy"
+                href="/work"
                 className="inline-flex items-center rounded-full border border-stone-300 px-6 py-3 text-sm font-medium text-ink transition hover:border-accent hover:text-accent"
               >
-                Read the philosophy
+                Explore the work
               </Link>
             </div>
           </div>
@@ -59,23 +59,23 @@ export default function HomePage() {
       </section>
 
       <section className="border-t border-stone-200 bg-white/40">
-        <div className="mx-auto max-w-6xl px-6 py-20 lg:px-8 lg:py-28">
-          <div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mx-auto max-w-6xl px-6 py-14 lg:px-8 lg:py-16">
+          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <SectionLabel>Selected work</SectionLabel>
               <h2 className="mt-3 font-serif text-3xl text-ink lg:text-4xl">
-                Projects held to a higher bar
+                From the studio
               </h2>
             </div>
             <Link
               href="/work"
               className="text-sm text-stone-500 transition hover:text-accent"
             >
-              View all →
+              All projects →
             </Link>
           </div>
 
-          <div>
+          <div className="grid gap-x-7 gap-y-14 md:grid-cols-3">
             {featured.map((project, i) => (
               <ProjectCard key={project.slug} project={project} index={i} />
             ))}
@@ -84,24 +84,24 @@ export default function HomePage() {
       </section>
 
       <section className="border-t border-stone-200">
-        <div className="mx-auto max-w-6xl px-6 py-20 lg:px-8 lg:py-28">
+        <div className="mx-auto max-w-6xl px-6 py-14 lg:px-8 lg:py-16">
           <div className="lg:grid lg:grid-cols-2 lg:gap-16">
             <div>
               <SectionLabel>How we work</SectionLabel>
               <h2 className="mt-3 font-serif text-3xl leading-snug text-ink lg:text-4xl">
-                Taste, practicality, and craft.
+                Start with a day at work.
               </h2>
             </div>
             <div className="mt-8 space-y-6 text-base leading-relaxed text-stone-600 lg:mt-0 lg:text-lg">
               <p>
-                We build software for founders and small teams who care how a
-                product feels day to day — real workflows, human copy, loading
-                states that tell the truth.
+                Show me the spreadsheet, the WhatsApp thread and the form your
+                staff have to fill out twice. We’ll trace one job from the first
+                request to the final handoff.
               </p>
               <p>
-                Fewer engagements, more attention per pixel. If you want a team
-                that pushes back on feature bloat and sweats the details, we
-                should talk.
+                Then we’ll agree on the smallest useful version, what it will
+                cost and how we’ll know it works. Your team can try it with a
+                real example before we expand it.
               </p>
               <Link
                 href="/philosophy"
@@ -115,7 +115,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-t border-stone-200 bg-ink text-parchment">
+      <section
+        id="contact"
+        className="border-t border-stone-200 bg-ink text-parchment"
+      >
         <div className="mx-auto max-w-6xl px-6 py-20 text-center lg:px-8 lg:py-24">
           <p className="font-serif text-2xl leading-snug sm:text-3xl">
             {studioStatement.closing}

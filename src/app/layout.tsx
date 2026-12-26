@@ -24,16 +24,17 @@ const dmMono = DM_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.higher-standards.com"),
   title: {
     default: "Higher Standards Software Design",
     template: "%s · Higher Standards",
   },
   description:
-    "A software design studio for thoughtful products — mobile apps, commerce flows, educator tools, and brand-forward web experiences.",
+    "Custom mobile apps, customer portals and internal tools by David Mackay in Kingston, Jamaica.",
   openGraph: {
     title: "Higher Standards Software Design",
     description:
-      "Software should know what it is for. A studio for products that need more than a template.",
+      "Software should know what it is for. A software studio based in Kingston, Jamaica.",
     type: "website",
   },
 };

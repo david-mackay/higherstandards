@@ -6,10 +6,7 @@ export function ProjectNavigator({ slug }: { slug: string }) {
   const { prev, next, index, total } = getAdjacentProjects(slug);
 
   return (
-    <nav
-      className="border-t border-stone-200"
-      aria-label="More projects"
-    >
+    <nav className="border-t border-stone-200" aria-label="More projects">
       <div className="mx-auto max-w-6xl px-6 py-12 lg:px-8 lg:py-16">
         <p className="text-center text-[11px] font-medium uppercase tracking-[0.24em] text-stone-500">
           Project {index + 1} of {total}
@@ -35,6 +32,7 @@ export function ProjectNavigator({ slug }: { slug: string }) {
                   <Image
                     src={prev.thumbnail}
                     alt=""
+                    unoptimized
                     width={48}
                     height={96}
                     className="h-16 w-8 object-cover object-top"
@@ -71,6 +69,7 @@ export function ProjectNavigator({ slug }: { slug: string }) {
                   <Image
                     src={next.thumbnail}
                     alt=""
+                    unoptimized
                     width={48}
                     height={96}
                     className="h-16 w-8 object-cover object-top"

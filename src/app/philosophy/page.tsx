@@ -8,7 +8,7 @@ import { SectionLabel } from "@/components/SectionLabel";
 export const metadata: Metadata = {
   title: "Philosophy",
   description:
-    "Six principles that guide Higher Standards Software Design — restraint, honest interfaces, workflow-first thinking, and craft over churn.",
+    "How Higher Standards designs software for the classroom, the mailbox and game night.",
 };
 
 export default function PhilosophyPage() {
@@ -20,10 +20,9 @@ export default function PhilosophyPage() {
           Why higher standards matter
         </h1>
         <p className="mt-6 text-lg leading-relaxed text-stone-600 lg:text-xl">
-          Most software fails in the gaps — the loading spinner that lies, the
-          onboarding that explains features instead of setting tone, the grading
-          flow that assumes teachers work one page at a time. These principles
-          are how I close those gaps.
+          A teacher checking a mark and a player racing a timer need very
+          different things from a screen. These are the questions I keep
+          returning to as I design for both.
         </p>
       </header>
 
@@ -55,18 +54,16 @@ export default function PhilosophyPage() {
       <aside className="mt-20 rounded-2xl border border-stone-200 bg-white/60 p-8 lg:p-12">
         <SectionLabel>On the name</SectionLabel>
         <h2 className="mt-4 font-serif text-2xl text-ink lg:text-3xl">
-          Standards are respect
+          Who the work is for
         </h2>
         <div className="mt-6 space-y-4 text-base leading-relaxed text-stone-600 lg:text-lg">
           <p>
-            &ldquo;Higher Standards&rdquo; is a commitment to the people on the
-            other side of the screen: the teacher grading on a Sunday night, the
-            guest ordering from a pool chair, the person rewriting a letter for
-            the third time because the words have to be right.
+            The teacher grading on Sunday night, the friend trying to remember
+            whose turn it is, the person rewriting a letter for the third time.
+            Those are the people I have in mind when I decide what to build and
+            what to leave out.
           </p>
-          <p>
-            {studioStatement.closing}
-          </p>
+          <p>{studioStatement.closing}</p>
         </div>
         <div className="mt-8 flex flex-wrap gap-4">
           <Link

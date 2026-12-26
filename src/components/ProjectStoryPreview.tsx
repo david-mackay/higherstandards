@@ -1,66 +1,76 @@
+import Image from "next/image";
 import type { Project } from "@/content/projects";
-import { SectionLabel } from "@/components/SectionLabel";
-
-export function ProjectStoryPreview({ project }: { project: Project }) {
-  if (project.slug === "shh") {
+export function ProjectStoryPreview({ project: p }: { project: Project }) {
+  if (p.slug === "letters-with-love")
     return (
-      <section className="border-y border-stone-200 bg-white/40 px-6 py-16">
-        <div className="mx-auto grid max-w-4xl items-center gap-10 sm:grid-cols-2">
-          <div>
-            <SectionLabel>Party Mix · Sample card</SectionLabel>
-            <h2 className="mt-4 font-serif text-3xl leading-tight text-ink sm:text-4xl">
-              Can you get a friend to guess it?
-            </h2>
-            <p className="my-5 leading-relaxed text-stone-600">
-              Describe the word on top without saying it or any of the five words below.
-            </p>
-            <details className="text-stone-600">
-              <summary className="cursor-pointer font-medium text-accent">Show a possible clue</summary>
-              <p className="mt-3">“It comes in a square box, starts out round and usually ends up in triangles.”</p>
-            </details>
-          </div>
-          <div className="mx-auto w-full max-w-xs rounded-3xl p-3 shadow-lg" style={{ backgroundColor: project.color }}>
-            <p className="py-6 text-center font-serif text-5xl text-white">Pizza</p>
-            <ul className="divide-y divide-stone-200 rounded-2xl bg-white px-7 text-center text-lg font-medium text-ink">
-              {["Cheese", "Slice", "Italian", "Pepperoni", "Delivery"].map((word) => (
-                <li className="py-2.5" key={word}>{word}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-    );
-  }
-  return (
-    <section className="border-b border-stone-200 bg-gradient-to-b from-white/50 to-parchment py-16 lg:py-20">
-      <div className="mx-auto max-w-6xl px-6 lg:px-8">
-        <div className="mx-auto max-w-3xl text-center">
-          <SectionLabel>Behind the work</SectionLabel>
-          <h2 className="mt-3 font-serif text-2xl text-ink lg:text-3xl">
-            Screenshots coming soon
-          </h2>
-          <p className="mt-5 text-base leading-relaxed text-stone-600 lg:text-lg">
-            Scroll for the full case study — what we built, why, and what
-            shipped.
-          </p>
-        </div>
-
-        <div className="mx-auto mt-12 grid max-w-4xl gap-6 sm:grid-cols-3">
-          {project.approach.slice(0, 3).map((item, i) => (
-            <div
-              key={i}
-              className="rounded-2xl border border-stone-200 bg-white/50 p-6"
-            >
-              <p className="font-mono text-xs text-stone-400">
-                {String(i + 1).padStart(2, "0")}
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-stone-600">
-                {item}
-              </p>
+      <figure>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
+          {["Garnet", "Gold", "Pine", "Iris"].map((color) => (
+            <div key={color} className="text-center">
+              <Image
+                unoptimized
+                src={
+                  "/projects/letters-with-love/" + color.toLowerCase() + ".webp"
+                }
+                alt={color + " sealing wax"}
+                width={320}
+                height={320}
+                className="mx-auto w-24 drop-shadow-md transition-transform hover:-rotate-6"
+              />
+              <p className="mt-2 font-mono text-xs text-stone-600">{color}</p>
             </div>
           ))}
         </div>
+        <figcaption className="mt-8 text-center text-sm text-stone-600">
+          Four wax studies from the Luv Lettrs writing desk.
+        </figcaption>
+      </figure>
+    );
+  if (p.slug === "graider")
+    return (
+      <div className="mx-auto max-w-md rounded-2xl border border-stone-200 bg-[#fffdf8] p-7 shadow-sm">
+        <p className="font-mono text-xs text-stone-600">
+          Fractions quiz · Sample answer
+        </p>
+        <p className="mt-5 font-serif text-2xl">
+          Simplify 12/18. Show your work.
+        </p>
+        <p className="my-6 border-y border-stone-200 py-5 text-lg">
+          “12/18 = 6/9. I divided both by 2.”
+        </p>
+        <details>
+          <summary className="cursor-pointer font-medium text-[#235342]">
+            See the teacher’s feedback
+          </summary>
+          <p className="mt-3 leading-relaxed text-stone-700">
+            <strong>3/4 marks.</strong> Good first step. Divide 6 and 9 by 3 to
+            finish simplifying.
+          </p>
+        </details>
       </div>
-    </section>
+    );
+  return (
+    <div
+      className="mx-auto w-full max-w-xs rounded-3xl p-3 shadow-lg"
+      style={{ backgroundColor: p.color }}
+    >
+      <p className="py-6 text-center font-serif text-5xl text-white">Pizza</p>
+      <ul className="divide-y divide-stone-200 rounded-2xl bg-white px-7 text-center text-lg font-medium text-ink">
+        {["Cheese", "Slice", "Italian", "Pepperoni", "Delivery"].map((word) => (
+          <li key={word} className="py-2.5">
+            {word}
+          </li>
+        ))}
+      </ul>
+      <details className="p-4 text-white">
+        <summary className="cursor-pointer text-center font-medium">
+          Show a possible clue
+        </summary>
+        <p className="mt-3">
+          “It comes in a square box, starts out round and usually ends up in
+          triangles.”
+        </p>
+      </details>
+    </div>
   );
 }
