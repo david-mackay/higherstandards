@@ -24,4 +24,10 @@ Open [http://localhost:3000](http://localhost:3000).
 
 The public site uses a static Next.js export and the higher-standards-studio Worker. Use Node 24 and npm ci. Run npm run lint and npm run build:cloudflare. The postbuild check asserts the public page list, screenshots and navigation. The Worker handles canonical redirects, the release endpoint, and the ASSETS binding. It never needs a runtime Next.js server. The ordinary npm run build remains available for fallback previews.
 
-The GitHub workflow builds and tests each push. To enable publishing from protected main, configure a Workers Scripts edit token scoped to this Cloudflare account as the repository secret CLOUDFLARE_API_TOKEN, set CLOUDFLARE_ACCOUNT_ID as a repository variable, then set STUDIO_DEPLOY to enabled. Avoid enabling two publishers. The workflow does not change DNS. Check the published Git revision at /.well-known/studio-release.json, verify the apex redirect and the three case studies. Roll back the Worker to the previous version if needed.
+GitHub Actions checks pushes and pull requests. Cloudflare Workers Builds publishes the production site directly from `main` in `david-mackay/higherstandards`. Keep the repository root as the build directory. Only the existing `higher-standards-studio` Worker needs edit access. No Cloudflare credential is required in GitHub.
+
+- Build with `npm run lint && npm run build:cloudflare`.
+- Deploy with `node cloudflare/deploy.mjs`. The script checks the branch and checkout, uploads the assets and Worker, then checks the live revision, six HTML routes and apex redirect.
+- Compare the [public revision](https://www.higher-standards.com/.well-known/studio-release.json) with the expected Git commit. A failed check after upload can mean the new version is already live. Inspect the active Worker version before retrying or rolling back.
+
+For a regression, restore the previous verified version in Workers Deployments, then revert the offending change on `main`. The deployment script leaves DNS and Worker routes untouched.

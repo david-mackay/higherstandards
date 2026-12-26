@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 const {
   CLOUDFLARE_ACCOUNT_ID: account,
   CLOUDFLARE_API_TOKEN: token,
-  GITHUB_SHA: sha,
+  WORKERS_CI_COMMIT_SHA: sha,
 } = process.env;
 const script = "higher-standards-studio";
 assert(
@@ -21,8 +21,8 @@ assert.equal(
   execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
   sha,
 );
-assert.equal(process.env.GITHUB_REF, "refs/heads/main");
-assert.equal(process.env.GITHUB_REPOSITORY, "david-mackay/higherstandards");
+assert.equal(process.env.WORKERS_CI, "1");
+assert.equal(process.env.WORKERS_CI_BRANCH, "main");
 const base =
   "https://api.cloudflare.com/client/v4/accounts/" + account + "/workers";
 async function api(path, body, key = token) {
@@ -39,7 +39,7 @@ async function api(path, body, key = token) {
   const data = await res.json();
   if (!res.ok || !data.success)
     throw Error(
-      "Cloudflare request failed with HTTP " + res.status + " for " + path,
+      `Cloudflare HTTP ${res.status} for ${path}, codes ${data.errors?.map(e => e.code).join(",")}`,
     );
   return data.result;
 }
@@ -114,3 +114,40 @@ form.append(
 );
 const deployed = await api("/scripts/" + script, form);
 console.log("Published", script, sha, deployed.id);
+
+const origin = "https://www.higher-standards.com";
+async function checkProduction() {
+  const release = await fetch(origin + "/.well-known/studio-release.json", {
+    redirect: "error",
+    signal: AbortSignal.timeout(5000),
+    cache: "no-store",
+  });
+  assert.equal(release.status, 200);
+  assert.equal((await release.json()).commit, sha);
+  const pages = ["/", "/work", "/work/graider", "/work/letters-with-love", "/work/shh", "/philosophy"];
+  await Promise.all(pages.map(async path => {
+    const response = await fetch(origin + path, {
+      method: "HEAD",
+      redirect: "error",
+      signal: AbortSignal.timeout(5000),
+    });
+    assert.equal(response.status, 200, path);
+    assert.match(response.headers.get("content-type") ?? "", /^text\/html/);
+  }));
+  const apex = await fetch("https://higher-standards.com/work/shh?ref=ci", {
+    redirect: "manual",
+    signal: AbortSignal.timeout(5000),
+  });
+  assert.equal(apex.status, 308);
+  assert.equal(apex.headers.get("location"), origin + "/work/shh?ref=ci");
+}
+for (let attempt = 1; ; attempt++) {
+  try {
+    await checkProduction();
+    console.log("Verified public revision, six pages and apex redirect", sha);
+    break;
+  } catch (error) {
+    if (attempt >= 12) throw error;
+    await new Promise(resolve => setTimeout(resolve, 5000));
+  }
+}
