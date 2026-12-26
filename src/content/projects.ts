@@ -135,40 +135,32 @@ export const projects: Project[] = [
     color: "#2D4A3E",
   },
   {
-    slug: "speedy-weedy",
-    title: "Speedy Weedy",
-    tagline: "Resort delivery, done with care",
+    slug: "shh",
+    title: "Shh! You can’t say that!",
+    tagline: "One phone. Five forbidden words.",
     year: "2026",
-    category: "commerce",
+    category: "mobile",
     excerpt:
-      "A mobile-first cannabis delivery PWA for Jamaica's resort corridor — licensed, lobby handoffs, and checkout that feels native on a phone.",
+      "An iPhone party game where you race the clock to get your friends to guess a word without using the five most obvious clues.",
     hero:
-      "Regulated delivery for tourists who want ordering to feel effortless — licensed dispensary, pre-cleared drivers, hotel lobby handoffs.",
-    stack: [
-      "Next.js",
-      "TypeScript",
-      "Prisma",
-      "PostgreSQL",
-      "Framer Motion",
-      "Tailwind CSS",
-    ],
-    role: "Product design, full-stack development",
+      "At a good game night, everyone is looking at each other. I wanted the phone to do just enough to keep the game moving, then pass to the next person.",
+    stack: ["Swift", "SwiftUI", "StoreKit 2", "Swift Package Manager"],
+    role: "Game design, interface design and iOS development",
     challenge:
-      "Guests at all-inclusive resorts need a simple order flow. The business runs under real compliance — licensed dispensary, vetted drivers, lobby logistics at every hotel.",
+      "A clue giver needs to read six words at a glance, keep an eye on the clock and listen to a room full of guesses. Every extra tap costs time.",
     approach: [
-      "Catalog and checkout start with hotel context, so every order knows where it's going.",
-      "Motion mimics native sheet behavior — drawers that feel like iOS.",
-      "Admin and customer surfaces are separate, with clear routing for each audience.",
-      "The whole purchase path is designed for thumb reach and one-handed use.",
+      "Players mix decks and choose teams or a free-for-all before the first turn.",
+      "The phone keeps score and rotates the clue giver so nobody has to sit out to run the game.",
+      "The built-in decks work offline. Only one player needs the app.",
     ],
     outcome:
-      "A PWA that feels like an app in your hand and runs reliably behind the counter.",
+      "Two friends can play a free-for-all on the same phone they’ll pass around a crowded room later that night.",
     principles: [
-      "Context before catalog",
-      "Native feel on the web",
-      "Compliance as UX constraint",
+      "Keep attention on the room",
+      "Make each turn easy to hand over",
+      "Play without an account",
     ],
-    color: "#3D5C2E",
+    color: "#6139A3",
   },
 ];
 

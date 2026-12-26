@@ -7,7 +7,7 @@ import { SectionLabel } from "@/components/SectionLabel";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Past projects from Higher Standards Software Design — mobile apps, platforms, commerce, and brand-forward web experiences.",
+    "Explore mobile apps, education software and a party game from Higher Standards Software Design.",
 };
 
 export default function WorkPage() {

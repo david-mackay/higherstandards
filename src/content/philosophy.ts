@@ -16,7 +16,7 @@ export const principles: Principle[] = [
     id: "workflow",
     title: "Design for the real workflow",
     summary: "Observe first. Prototype second.",
-    body: "Graider exists because teachers grade in stacks, not in the linear flows most ed-tech assumes. Speedy Weedy routes orders through hotel lobbies because that is how delivery actually works in a resort corridor. I spend time understanding the messy middle — the pile of papers, the guest who only has one hand free, the letter someone rewrites three times before sending. Software that ignores reality becomes shelfware with good typography.",
+    body: "When I watched my mom grade papers, she worked through a stack at a time. That became the starting point for Graider. With Shh!, I had a different question. How do you keep a whole room playing when only one person is holding the phone?",
   },
   {
     id: "honesty",
@@ -40,7 +40,7 @@ export const principles: Principle[] = [
     id: "native",
     title: "Native feel is earned",
     summary: "Platform conventions exist for a reason.",
-    body: "Whether building for iOS, the mobile web, or a teacher's phone in a fluorescent classroom, I study how people already move through similar experiences. Graider's wizard mirrors how educators think about batches. Speedy Weedy's sheets borrow from iOS gesture vocabulary. The goal is to disappear into muscle memory.",
+    body: "A teacher reviewing a stack of papers needs time to double-check a grade. A player racing the clock in Shh! needs to move on to the next card without breaking eye contact for long. I design each interaction around how much attention the person can spare.",
   },
 ];
 
