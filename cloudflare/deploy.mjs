@@ -6,11 +6,13 @@ import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
 
 const {
-  CLOUDFLARE_ACCOUNT_ID: account,
+  CLOUDFLARE_ACCOUNT_ID: account = process.env.STUDIO_ACCOUNT,
   CLOUDFLARE_API_TOKEN: token,
   WORKERS_CI_COMMIT_SHA: sha,
 } = process.env;
 const script = "higher-standards-studio";
+assert.equal(process.env.WORKERS_CI, "1");
+assert.equal(process.env.WORKERS_CI_BRANCH, "main");
 assert(
   /^[a-f0-9]{32}$/.test(account ?? "") &&
     token &&
@@ -21,8 +23,6 @@ assert.equal(
   execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
   sha,
 );
-assert.equal(process.env.WORKERS_CI, "1");
-assert.equal(process.env.WORKERS_CI_BRANCH, "main");
 const base =
   "https://api.cloudflare.com/client/v4/accounts/" + account + "/workers";
 async function api(path, body, key = token) {

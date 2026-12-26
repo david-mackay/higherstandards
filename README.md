@@ -24,7 +24,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 The public site uses a static Next.js export and the higher-standards-studio Worker. Use Node 24 and npm ci. Run npm run lint and npm run build:cloudflare. The postbuild check asserts the public page list, screenshots and navigation. The Worker handles canonical redirects, the release endpoint, and the ASSETS binding. It never needs a runtime Next.js server. The ordinary npm run build remains available for fallback previews.
 
-GitHub Actions checks pushes and pull requests. Cloudflare Workers Builds publishes the production site directly from `main` in `david-mackay/higherstandards`. Keep the repository root as the build directory. Only the existing `higher-standards-studio` Worker needs edit access. No Cloudflare credential is required in GitHub.
+GitHub Actions checks pushes and pull requests. Cloudflare Workers Builds is configured to publish the production site from `main` in `david-mackay/higherstandards`. Keep the repository root as the build directory. Connect a supported user-owned build token in the Worker's Builds settings. Limit the token to the studio account and the permissions needed for publishing. The script uses the injected `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` or the non-secret `STUDIO_ACCOUNT` build variable. No Cloudflare credential is required in GitHub. Vercel Git deployments are disabled by `vercel.json`, leaving the existing deployment available for fallback.
 
 - Build with `npm run lint && npm run build:cloudflare`.
 - Deploy with `node cloudflare/deploy.mjs`. The script checks the branch and checkout, uploads the assets and Worker, then checks the live revision, six HTML routes and apex redirect.

@@ -36,3 +36,14 @@ test("serves the portfolio, a real 404 and a noindex preview", async () => {
     "demo",
   );
 });
+
+test("the publisher refuses non-production branches before upload", async () => {
+  const { spawnSync } = await import("node:child_process");
+  const result = spawnSync(process.execPath, ["cloudflare/deploy.mjs"], {
+    env: { WORKERS_CI: "1", WORKERS_CI_BRANCH: "preview" },
+    encoding: "utf8",
+  });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /preview/);
+  assert.match(result.stderr, /main/);
+});
