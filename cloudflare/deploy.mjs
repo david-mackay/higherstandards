@@ -13,6 +13,9 @@ const {
 const script = "higher-standards-studio";
 assert.equal(process.env.WORKERS_CI, "1");
 assert.equal(process.env.WORKERS_CI_BRANCH, "main");
+if (process.env.STUDIO_ACCOUNT && account !== process.env.STUDIO_ACCOUNT) {
+  throw Error("The selected Cloudflare account does not match the studio");
+}
 assert(
   /^[a-f0-9]{32}$/.test(account ?? "") &&
     token &&
@@ -134,6 +137,14 @@ async function checkProduction() {
     assert.equal(response.status, 200, path);
     assert.match(response.headers.get("content-type") ?? "", /^text\/html/);
   }));
+  const image = await fetch(origin + "/projects/letters-with-love/paper.webp", {
+    redirect: "error",
+    signal: AbortSignal.timeout(5000),
+  });
+  assert.equal(image.status, 200);
+  assert.match(image.headers.get("content-type") ?? "", /^image\/webp/);
+  const bytes = Buffer.from(await image.arrayBuffer());
+  assert.equal(bytes.toString("ascii", 8, 12), "WEBP");
   const apex = await fetch("https://higher-standards.com/work/shh?ref=ci", {
     redirect: "manual",
     signal: AbortSignal.timeout(5000),
@@ -144,7 +155,7 @@ async function checkProduction() {
 for (let attempt = 1; ; attempt++) {
   try {
     await checkProduction();
-    console.log("Verified public revision, six pages and apex redirect", sha);
+    console.log("Verified public revision, six pages, a WebP and apex redirect", sha);
     break;
   } catch (error) {
     if (attempt >= 12) throw error;
