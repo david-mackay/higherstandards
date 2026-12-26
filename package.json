@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "postbuild": "node scripts/verify-portfolio.mjs"
+    "postbuild": "node scripts/verify-portfolio.mjs",
+    "build:cloudflare": "STUDIO_EXPORT=1 npm run build && node --test cloudflare/worker.test.mjs"
   },
   "dependencies": {
     "next": "16.2.9",

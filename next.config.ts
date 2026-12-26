@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  ...(process.env.STUDIO_EXPORT === "1"
+    ? { output: "export" as const, images: { unoptimized: true } }
+    : {}),
 };
 
 export default nextConfig;

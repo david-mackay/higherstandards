@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-const root = ".next/server/app";
+const root = process.env.STUDIO_EXPORT === "1" ? "out" : ".next/server/app";
 const screens = {
   graider: ["check", "feedback", "class"],
   "letters-with-love": [
