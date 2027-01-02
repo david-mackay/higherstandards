@@ -1,5 +1,13 @@
 .curtain {
+  --mark-width: min(65vw, 45svh, 320px);
   display: none;
+}
+
+/* Grow the opening artwork to 150% while leaving room for its caption. */
+@media (min-width: 768px) and (min-height: 540px) {
+  .curtain {
+    --mark-width: min(50vw, 66.67svh, 480px);
+  }
 }
 
 @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
@@ -48,7 +56,9 @@
 .mark {
   position: relative;
   z-index: 1;
-  width: min(65vw, 45svh, 320px);
+  width: var(--mark-width);
+  /* Keep the SVG mask edge outside the visible area at fractional scales. */
+  clip-path: inset(0 2%);
 }
 
 .mark [data-rise] {
@@ -58,8 +68,8 @@
 .signature {
   position: absolute;
   z-index: 1;
-  top: calc(50% + min(29vw, 20svh, 143px));
-  font-size: 11px;
+  top: calc(50% + var(--mark-width) * 143 / 320);
+  font-size: max(11px, var(--mark-width) * 11 / 320);
   font-weight: 500;
   letter-spacing: 0.28em;
   text-transform: uppercase;
