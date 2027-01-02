@@ -10,7 +10,10 @@ export function ProjectCard({
   index: number;
 }) {
   return (
-    <Link href={"/work/" + p.slug} className="folio group">
+    <Link
+      href={"/work/" + p.slug}
+      className={`folio group ${index >= 3 ? "folio-wide md:col-span-3" : "md:col-span-2"}`}
+    >
       <div className="folio-art" style={{ backgroundColor: p.backdrop }}>
         <span className="folio-no" style={{ color: p.color }}>
           0{index + 1}
@@ -21,7 +24,7 @@ export function ProjectCard({
             className={"folio-phone phone-" + i}
             alt=""
             width={660}
-            height={1435}
+            height={p.screenHeight}
             unoptimized
             src={screen.image}
           />

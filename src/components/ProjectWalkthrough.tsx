@@ -47,7 +47,7 @@ export function ProjectWalkthrough({ project: p }: { project: Project }) {
             alt={screen.alt}
             className="case-phone"
             width={660}
-            height={1435}
+            height={p.screenHeight}
             loading="eager"
           />
         </div>

@@ -9,33 +9,9 @@ const mark = {
   transform: "translate(22.4 -25.25) scale(.85)",
 };
 
-export function HeroEmblem() {
+export function Monogram() {
   const id = useId();
-  const frame = useRef<HTMLDivElement>(null);
-  const [canAnimate, setCanAnimate] = useState(false);
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    const element = frame.current;
-    if (!element) return;
-
-    // Pausing the CSS timeline preserves the exact fill level on re-entry.
-    const observer = new IntersectionObserver(([entry]) => {
-      element.toggleAttribute("data-visible", entry.isIntersecting);
-    });
-    observer.observe(element);
-
-    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
-    const syncMotion = () => setCanAnimate(motion.matches);
-    syncMotion();
-    motion.addEventListener("change", syncMotion);
-    return () => {
-      observer.disconnect();
-      motion.removeEventListener("change", syncMotion);
-    };
-  }, []);
-
-  const monogram = (
+  return (
     <svg
       role="img"
       aria-label="Higher Standards monogram with a rising copper bar"
@@ -130,13 +106,13 @@ export function HeroEmblem() {
         strokeWidth="1.5"
       />
       <g mask={`url(#${id}-letters)`}>
-        <g className={styles.rise}>
+        <g className={styles.rise} data-rise="">
           <rect width="480" height="240" fill={`url(#${id}-ink)`} />
           <rect width="480" height="48" fill={`url(#${id}-edge)`} />
         </g>
       </g>
 
-      <g className={styles.rise}>
+      <g className={styles.rise} data-rise="">
         <path d="M48 0H432" stroke="var(--parchment)" strokeWidth="5" />
         <path d="M48 0H432" stroke={`url(#${id}-copper)`} strokeWidth="3" />
         <path
@@ -146,9 +122,36 @@ export function HeroEmblem() {
       </g>
     </svg>
   );
+}
+
+export function HeroEmblem() {
+  const frame = useRef<HTMLDivElement>(null);
+  const [canAnimate, setCanAnimate] = useState(false);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    const element = frame.current;
+    if (!element) return;
+
+    // Pausing the CSS timeline preserves the exact fill level on re-entry.
+    const observer = new IntersectionObserver(([entry]) => {
+      element.toggleAttribute("data-visible", entry.isIntersecting);
+    });
+    observer.observe(element);
+
+    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    const syncMotion = () => setCanAnimate(motion.matches);
+    syncMotion();
+    motion.addEventListener("change", syncMotion);
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener("change", syncMotion);
+    };
+  }, []);
+
 
   return (
-    <div ref={frame} className={styles.emblem} data-paused={paused}>
+    <div data-home-emblem="" ref={frame} className={styles.emblem} data-paused={paused}>
       {canAnimate ? (
         <button
           type="button"
@@ -156,10 +159,10 @@ export function HeroEmblem() {
           onClick={() => setPaused((current) => !current)}
           aria-label={`${paused ? "Resume" : "Pause"} the Higher Standards logo animation`}
         >
-          {monogram}
+          <Monogram />
         </button>
       ) : (
-        monogram
+        <Monogram />
       )}
     </div>
   );

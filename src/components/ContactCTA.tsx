@@ -26,7 +26,7 @@ export function ContactCTA({
           isDark ? "text-parchment" : "text-ink",
         )}
       >
-        {contact.name}
+        Higher Standards
       </p>
 
       <div

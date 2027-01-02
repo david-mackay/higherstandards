@@ -1,16 +1,15 @@
 import Link from "next/link";
-import { projects } from "@/content/projects";
 import { studioStatement } from "@/content/philosophy";
 import { ContactCTA } from "@/components/ContactCTA";
 import { SectionLabel } from "@/components/SectionLabel";
-import { ProjectCard } from "@/components/ProjectCard";
+import { ProjectGallery } from "@/components/ProjectGallery";
 import { HeroEmblem } from "@/components/HeroEmblem";
+import { HomeIntro } from "@/components/HomeIntro";
 
 export default function HomePage() {
-  const featured = projects.slice(0, 3);
-
   return (
     <>
+      <HomeIntro />
       <section className="relative overflow-hidden">
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.35]"
@@ -49,10 +48,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div
-            className="animate-fade-up mx-auto w-full max-w-xs md:max-w-none"
-            style={{ animationDelay: "0.25s" }}
-          >
+          <div className="mx-auto w-full max-w-xs md:max-w-none">
             <HeroEmblem />
           </div>
         </div>
@@ -75,11 +71,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid gap-x-7 gap-y-14 md:grid-cols-3">
-            {featured.map((project, i) => (
-              <ProjectCard key={project.slug} project={project} index={i} />
-            ))}
-          </div>
+          <ProjectGallery />
         </div>
       </section>
 
@@ -94,7 +86,7 @@ export default function HomePage() {
             </div>
             <div className="mt-8 space-y-6 text-base leading-relaxed text-stone-600 lg:mt-0 lg:text-lg">
               <p>
-                Show me the spreadsheet, the WhatsApp thread and the form your
+                Show us the spreadsheet, the WhatsApp thread and the form your
                 staff have to fill out twice. We’ll trace one job from the first
                 request to the final handoff.
               </p>

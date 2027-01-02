@@ -1,6 +1,54 @@
 import Image from "next/image";
 import type { Project } from "@/content/projects";
 export function ProjectStoryPreview({ project: p }: { project: Project }) {
+  if (p.slug === "mackay-poker-club" || p.slug === "abc-fast-or-slow") {
+    const poker = p.slug === "mackay-poker-club";
+    const rows = poker
+      ? [
+          ["8 starting stacks", "4,000"],
+          ["8 stacks after the blinds and bets", "3,920"],
+          ["Pot", "80"],
+        ]
+      : [
+          ["June", "Mango"],
+          ["Kai", "Mango"],
+          ["Rae", "Melon"],
+          ["Alex", "Muffin"],
+        ];
+    return (
+      <div
+        className="mx-auto w-full max-w-md rounded-2xl p-7 text-white"
+        style={{ background: p.color }}
+      >
+        <p className="font-mono text-xs">
+          {poker ? "Hand 01 · The flop" : "Round 03 · Food beginning with M"}
+        </p>
+        <dl className="my-5 divide-y divide-white/20">
+          {rows.map(([label, value]) => (
+            <div
+              key={label}
+              className="flex items-center justify-between gap-5 py-3"
+            >
+              <dt>{label}</dt>
+              <dd className="font-serif text-xl tabular-nums">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <details>
+          <summary className="cursor-pointer font-medium">
+            {poker
+              ? "Where did the 80 chips go?"
+              : "Which answers go to a vote?"}
+          </summary>
+          <p className="mt-3 leading-relaxed">
+            {poker
+              ? "Each player put in 10. Add the pot back to the stacks and all 4,000 chips are accounted for."
+              : "Melon and muffin go to a vote. June and Kai both wrote mango, so neither earns a point for food."}
+          </p>
+        </details>
+      </div>
+    );
+  }
   if (p.slug === "letters-with-love")
     return (
       <figure>

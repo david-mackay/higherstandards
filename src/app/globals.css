@@ -132,6 +132,20 @@ body {
   top: 12%;
   transform: rotate(-7deg);
 }
+@media (min-width: 48rem) {
+  .folio-wide .folio-art {
+    aspect-ratio: 1.58;
+  }
+  .folio-wide .folio-phone {
+    width: 36%;
+  }
+  .folio-wide .phone-0 {
+    right: 16%;
+  }
+  .folio-wide .phone-1 {
+    left: 18%;
+  }
+}
 .folio:hover .phone-1 {
   transform: translateY(-5%) rotate(-9deg);
 }

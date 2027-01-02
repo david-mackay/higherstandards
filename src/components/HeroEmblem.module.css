@@ -17,6 +17,18 @@
   animation-play-state: running;
 }
 
+.emblem[data-landed] .rise {
+  animation-delay: -8.3s;
+}
+
+.emblem[data-arriving] {
+  visibility: hidden;
+}
+
+.emblem[data-arriving] .logo .rise {
+  animation: none;
+}
+
 @keyframes raise {
   0%,
   100% {

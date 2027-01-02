@@ -21,8 +21,8 @@ export default function PhilosophyPage() {
         </h1>
         <p className="mt-6 text-lg leading-relaxed text-stone-600 lg:text-xl">
           A teacher checking a mark and a player racing a timer need very
-          different things from a screen. These are the questions I keep
-          returning to as I design for both.
+          different things from a screen. These are the questions we come
+          back to when we design for both.
         </p>
       </header>
 
@@ -60,7 +60,7 @@ export default function PhilosophyPage() {
           <p>
             The teacher grading on Sunday night, the friend trying to remember
             whose turn it is, the person rewriting a letter for the third time.
-            Those are the people I have in mind when I decide what to build and
+            Those are the people we have in mind when we decide what to build and
             what to leave out.
           </p>
           <p>{studioStatement.closing}</p>

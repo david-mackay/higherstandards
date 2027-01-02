@@ -13,7 +13,7 @@ export function SiteFooter() {
         </div>
 
         <div className="flex flex-col gap-3 text-sm text-stone-600 sm:items-end">
-          <p className="font-medium text-ink">{contact.name}</p>
+          <p className="font-medium text-ink">Get in touch</p>
           <a
             href={`mailto:${contact.email}`}
             className="transition hover:text-ink"

@@ -6,6 +6,7 @@ import { ProjectWalkthrough } from "@/components/ProjectWalkthrough";
 import { ProjectStoryPreview } from "@/components/ProjectStoryPreview";
 import { SectionLabel } from "@/components/SectionLabel";
 import { ProjectNavigator } from "@/components/ProjectNavigator";
+import { EngineeringStudy } from "@/components/EngineeringStudy";
 type Props = { params: Promise<{ slug: string }> };
 export async function generateStaticParams() {
   return getProjectSlugs().map((slug) => ({ slug }));
@@ -19,13 +20,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: p.title + " · Higher Standards",
       description: p.excerpt,
-      images: [{ url: p.thumbnail, alt: p.beats[0].alt }],
+      images:
+        "beats" in p
+          ? [{ url: p.thumbnail, alt: p.beats[0].alt }]
+          : [{ url: "/apple-icon.png", alt: "Higher Standards" }],
     },
   };
 }
 export default async function ProjectPage({ params }: Props) {
   const p = getProject((await params).slug);
   if (!p) notFound();
+  if (!("beats" in p)) return <EngineeringStudy project={p} />;
   return (
     <article>
       <div className="mx-auto max-w-6xl px-6 pb-14 pt-8 lg:px-8 lg:pb-20">

@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: "%s · Higher Standards",
   },
   description:
-    "Custom mobile apps, customer portals and internal tools by David Mackay in Kingston, Jamaica.",
+    "We design and build mobile apps, multiplayer games, customer portals and internal tools in Kingston, Jamaica.",
   openGraph: {
     title: "Higher Standards Software Design",
     description:

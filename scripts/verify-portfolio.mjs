@@ -14,8 +14,14 @@ const screens = {
     "iris",
   ],
   shh: ["pizza", "decks", "score"],
+  "mackay-poker-club": ["table", "home", "sizing"],
+  "abc-fast-or-slow": ["home", "play", "vote"],
 };
-const slugs = Object.keys(screens);
+const sources = {
+  "expo-audio": "david-mackay/expo-two-way-audio-upsampled",
+  "liquidity-monitoring": "david-mackay/pool-monitor",
+};
+const slugs = [...Object.keys(screens), ...Object.keys(sources)];
 const read = (path) => readFileSync(join(root, path + ".html"), "utf8");
 assert.deepEqual(
   readdirSync(join(root, "work"))
@@ -30,10 +36,17 @@ for (const path of [
   ...slugs.map((x) => "work/" + x),
 ]) {
   const html = read(path);
+  assert.equal(
+    html.includes("data-home-intro="),
+    path === "index",
+    path + " intro scope",
+  );
   const mailLinks = [...html.matchAll(/href="mailto:([^"]+)"/g)];
   assert(
     mailLinks.length > 0 &&
-      mailLinks.every(([, address]) => address === "hello@higher-standards.com"),
+      mailLinks.every(
+        ([, address]) => address === "hello@higher-standards.com",
+      ),
     path + " should link to the studio mailbox",
   );
   assert(
@@ -43,10 +56,11 @@ for (const path of [
   if (path === "index" || path === "work")
     for (const s of slugs) {
       assert(html.includes('href="/work/' + s + '"'), path + " missing " + s);
-      assert(
-        html.includes("/projects/" + s + "/" + screens[s][0] + ".webp"),
-        path + " missing preview " + s,
-      );
+      if (screens[s])
+        assert(
+          html.includes("/projects/" + s + "/" + screens[s][0] + ".webp"),
+          path + " missing preview " + s,
+        );
     }
 }
 // The homepage uses the letter outlines inside the standalone mailbox logo.
@@ -71,6 +85,18 @@ for (const [slug, names] of Object.entries(screens)) {
   }
 }
 assert(read("work/shh").includes("Pepperoni"));
+assert(read("work/mackay-poker-club").includes("poker-chips-kappa.vercel.app"));
+assert(
+  read("work/abc-fast-or-slow").includes(
+    "abc-fast-or-slow.pilot-47924eab.workers.dev",
+  ),
+);
+for (const [slug, repo] of Object.entries(sources))
+  assert(read("work/" + slug).includes("https://github.com/" + repo));
+assert.match(
+  read("index"),
+  /Software should know what it(?:&#x27;|')s for\.<\/h1>/,
+);
 assert(read("work/graider").includes("6790534044"));
 assert(read("work/letters-with-love").includes("6779045724"));
 console.log(

@@ -127,7 +127,12 @@ async function checkProduction() {
   });
   assert.equal(release.status, 200);
   assert.equal((await release.json()).commit, sha);
-  const pages = ["/", "/work", "/work/graider", "/work/letters-with-love", "/work/shh", "/philosophy"];
+  const pages = [
+    "/", "/work", "/philosophy",
+    ...readdirSync("out/work")
+      .filter((file) => file.endsWith(".html"))
+      .map((file) => "/work/" + file.slice(0, -5)),
+  ];
   await Promise.all(pages.map(async path => {
     const response = await fetch(origin + path, {
       method: "HEAD",
@@ -155,7 +160,7 @@ async function checkProduction() {
 for (let attempt = 1; ; attempt++) {
   try {
     await checkProduction();
-    console.log("Verified public revision, six pages, a WebP and apex redirect", sha);
+    console.log("Verified public revision, all pages, a WebP and apex redirect", sha);
     break;
   } catch (error) {
     if (attempt >= 12) throw error;

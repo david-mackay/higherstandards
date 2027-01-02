@@ -15,7 +15,7 @@ export const principles: Principle[] = [
     id: "workflow",
     title: "Watch the work",
     summary: "Where does the job really start?",
-    body: "My mom grades papers in stacks. Starting with a single digital question would have missed half the job. Graider lets a teacher start with the papers already on the desk.",
+    body: "The teacher who inspired Graider brought home stacks of papers. We started with the stack on her desk. Now a teacher can photograph a whole class’s work and still check a single handwritten answer.",
   },
   {
     id: "honesty",
@@ -44,7 +44,7 @@ export const principles: Principle[] = [
 ];
 export const studioStatement = {
   headline: "Software should know what it's for.",
-  lead: "I’m David Mackay, founder of Higher Standards. I build mobile apps, customer portals and internal tools for teams that have outgrown spreadsheets and group chats.",
+  lead: "We build mobile apps, customer portals and internal tools for teams that have outgrown spreadsheets and group chats. We also make games for friends around a table.",
   closing:
-    "What takes your team longer than it should? Send me an example and we can talk through it.",
+    "What takes your team longer than it should? Send us an example and we’ll talk it through with you.",
 };
