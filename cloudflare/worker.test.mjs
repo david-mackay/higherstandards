@@ -20,6 +20,41 @@ test("apex retains path and query string on the canonical host", async () => {
     "https://www.higher-standards.com/work/shh?ref=1",
   );
 });
+
+test("the film supports WebKit probes, seeks, suffixes and invalid ranges", async () => {
+  const url = "https://www.higher-standards.com/projects/content-studio/for-the-dog.mp4";
+  const source = "0123456789";
+  const video = {
+    ASSETS: {
+      fetch: async () => new Response(source, {
+        headers: { "Content-Type": "video/mp4", "Content-Length": "10", ETag: '"rev"' },
+      }),
+    },
+  };
+  for (const [range, expected, contentRange] of [
+    ["0-1", "01", "0-1"],
+    ["3-5", "345", "3-5"],
+    ["6-", "6789", "6-9"],
+    ["-2", "89", "8-9"],
+    ["7-22", "789", "7-9"],
+    ["10-", "", "*"],
+    ["6-3", "", "*"],
+    ["-0", "", "*"],
+  ]) {
+    const request = new Request(url, { headers: { Range: "bytes=" + range } });
+    const reply = await worker.fetch(request, video);
+    assert.equal(reply.status, expected ? 206 : 416);
+    assert.equal(reply.headers.get("Content-Range"), "bytes " + contentRange + "/10");
+    assert.equal(reply.headers.get("Content-Type"), "video/mp4");
+    assert.equal(reply.headers.get("Accept-Ranges"), "bytes");
+    assert.equal(await reply.text(), expected);
+  }
+  for (const headers of [{}, { Range: "bytes=1-2", "If-Range": '"older"' }]) {
+    const full = await worker.fetch(new Request(url, { headers }), video);
+    assert.equal(full.status, 200);
+    assert.equal(await full.text(), source);
+  }
+});
 test("serves the portfolio, a real 404 and a noindex preview", async () => {
   const origin = "https://www.higher-standards.com";
   assert.equal((await get(origin + "/work", "HEAD")).status, 200);

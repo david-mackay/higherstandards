@@ -151,6 +151,15 @@ async function checkProduction() {
   assert.match(image.headers.get("content-type") ?? "", /^image\/webp/);
   const bytes = Buffer.from(await image.arrayBuffer());
   assert.equal(bytes.toString("ascii", 8, 12), "WEBP");
+  const probe = await fetch(origin + "/projects/content-studio/for-the-dog.mp4", {
+    headers: { Range: "bytes=0-1" },
+    redirect: "error",
+    signal: AbortSignal.timeout(5000),
+  });
+  assert.equal(probe.status, 206);
+  assert.match(probe.headers.get("content-type") ?? "", /^video\/mp4/);
+  assert.match(probe.headers.get("content-range") ?? "", /^bytes 0-1\/\d+$/);
+  assert.equal((await probe.arrayBuffer()).byteLength, 2);
   const apex = await fetch("https://higher-standards.com/work/shh?ref=ci", {
     redirect: "manual",
     signal: AbortSignal.timeout(5000),

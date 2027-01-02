@@ -109,7 +109,7 @@ const movie = "/projects/content-studio/for-the-dog.mp4";
 assert(studio.includes(`src="${movie}"`) && studio.includes('preload="none"'));
 const film = readFileSync("public" + movie);
 assert.equal(film.toString("ascii", 4, 8), "ftyp");
-assert(film.length < 4_000_000, "ContentStudio preview is too large");
+assert(film.length < 2_000_000, "ContentStudio preview is too large");
 for (const name of ["whole", "corner", "eli", "june"]) {
   const src = "/projects/content-studio/" + name + ".webp";
   const image = readFileSync("public" + src);
