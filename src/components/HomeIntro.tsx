@@ -57,11 +57,21 @@ export function HomeIntro() {
     const ready = () => {
       document.fonts.ready.then(() => {
         if (signal.aborted) return;
-        // Retain the current frame and easing. A warm cache still gets a full stroke.
+        // Shorten the timeline around the current frame. Changing playbackRate
+        // alone can leave Chrome painting the masked SVG at its previous speed.
         for (const animation of fill) {
-          const end = Number(animation.effect?.getComputedTiming().endTime);
-          const left = end - Number(animation.currentTime);
-          animation.updatePlaybackRate(Math.max(1, left / (240 + left * 0.19)));
+          const effect = animation.effect;
+          if (!effect) continue;
+          const elapsed = Number(animation.currentTime);
+          const end = Number(effect.getComputedTiming().endTime);
+          const left = end - elapsed;
+          const remaining = 240 + left * 0.19;
+          if (left <= remaining) continue;
+          const scale = remaining / left;
+          effect.updateTiming({
+            duration: end * scale,
+            delay: elapsed * (1 - scale),
+          });
         }
       });
     };
