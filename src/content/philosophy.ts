@@ -43,7 +43,7 @@ export const principles: Principle[] = [
   },
 ];
 export const studioStatement = {
-  headline: "Software should know what it is for.",
+  headline: "Software should know what it's for.",
   lead: "I’m David Mackay, founder of Higher Standards. I build mobile apps, customer portals and internal tools for teams that have outgrown spreadsheets and group chats.",
   closing:
     "What takes your team longer than it should? Send me an example and we can talk through it.",
