@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Higher Standards Software Design",
     description:
-      "Software should know what it is for. A software studio based in Kingston, Jamaica.",
+      "Software should know what it's for. A software studio based in Kingston, Jamaica.",
     type: "website",
   },
 };
