@@ -30,6 +30,12 @@ for (const path of [
   ...slugs.map((x) => "work/" + x),
 ]) {
   const html = read(path);
+  const mailLinks = [...html.matchAll(/href="mailto:([^"]+)"/g)];
+  assert(
+    mailLinks.length > 0 &&
+      mailLinks.every(([, address]) => address === "hello@higher-standards.com"),
+    path + " should link to the studio mailbox",
+  );
   assert(
     !/screenshots coming soon|Letters with Love/i.test(html),
     path + " contains stale copy",
@@ -43,6 +49,16 @@ for (const path of [
       );
     }
 }
+// The homepage uses the letter outlines inside the standalone mailbox logo.
+const brandRoot = process.env.STUDIO_EXPORT === "1" ? root : "src/app";
+const mark = readFileSync(join(brandRoot, "icon.svg"), "utf8");
+assert.match(mark, /<path id="hs"/);
+assert.match(read("index"), /href="\/icon\.svg#hs"/);
+assert.match(read("index"), /rel="apple-touch-icon" href="\/apple-icon\.png/);
+assert.equal(
+  readFileSync(join(brandRoot, "apple-icon.png")).toString("ascii", 1, 4),
+  "PNG",
+);
 for (const [slug, names] of Object.entries(screens)) {
   const html = read("work/" + slug);
   assert(html.includes("Next screen") && html.includes("Previous screen"));
@@ -58,5 +74,5 @@ assert(read("work/shh").includes("Pepperoni"));
 assert(read("work/graider").includes("6790534044"));
 assert(read("work/letters-with-love").includes("6779045724"));
 console.log(
-  "Verified the three published projects, navigation, product imagery and download links in the build.",
+  "Verified projects, navigation, imagery, download links, HS branding and studio email links.",
 );

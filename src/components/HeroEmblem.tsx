@@ -1,298 +1,170 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import styles from "./HeroEmblem.module.css";
 
-const TICKS = 10;
-const RISE_MS = 8000;
-const HOLD_MS = 600;
-const RESET_MS = 700;
-
-type Phase = "rising" | "hold" | "reset";
-
-const easeInOutCubic = (t: number) =>
-  t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-
-function cssVar(name: string, fallback: string) {
-  const value = getComputedStyle(document.documentElement)
-    .getPropertyValue(name)
-    .trim();
-  return value || fallback;
-}
+// Center the letter outlines independently of the avatar's fixed overline.
+const mark = {
+  href: "/icon.svg#hs",
+  transform: "translate(22.4 -25.25) scale(.85)",
+};
 
 export function HeroEmblem() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const id = useId();
+  const frame = useRef<HTMLDivElement>(null);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    const container = containerRef.current;
-    const canvas = canvasRef.current;
-    if (!container || !canvas) return;
+    const element = frame.current;
+    if (!element) return;
 
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    const ink = cssVar("--ink", "#1c1917");
-    const accent = cssVar("--accent", "#8b4513");
-    const grid = cssVar("--stone-200", "#e7e5e4");
-    const faint = cssVar("--stone-400", "#a8a29e");
-    const serif = cssVar("--font-fraunces", "serif");
-    const mono = cssVar("--font-dm-mono", "monospace");
-
-    let width = 0;
-    let height = 0;
-    let dpr = 1;
-
-    const resize = () => {
-      const rect = container.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = rect.width;
-      height = rect.height;
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-    };
-
-    // Animation state
-    let phase: Phase = "rising";
-    let phaseStart = 0;
-    let iteration = 1;
-    let mouseX = 0;
-    let mouseY = 0;
-    let parX = 0;
-    let parY = 0;
-    let rafId = 0;
-    let running = false;
-
-    const onPointerMove = (e: PointerEvent) => {
-      const rect = container.getBoundingClientRect();
-      mouseX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-      mouseY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-    };
-    const onPointerLeave = () => {
-      mouseX = 0;
-      mouseY = 0;
-    };
-
-    // visualLevel: fractional 0..TICKS used for drawing
-    const draw = (visualLevel: number, now: number) => {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, width, height);
-
-      // gentle parallax
-      parX += (mouseX * 7 - parX) * 0.06;
-      parY += (mouseY * 7 - parY) * 0.06;
-      ctx.translate(parX, parY);
-
-      const pad = Math.round(width * 0.1);
-      const innerTop = pad;
-      const innerBottom = height - pad;
-      const innerLeft = pad;
-      const innerRight = width - pad;
-      const innerH = innerBottom - innerTop;
-
-      // drafting grid
-      const cell = Math.max(22, Math.round(width / 16));
-      ctx.strokeStyle = grid;
-      ctx.lineWidth = 1;
-      ctx.globalAlpha = 0.55;
-      ctx.beginPath();
-      for (let x = ((width / 2) % cell) - cell; x <= width; x += cell) {
-        ctx.moveTo(x + 0.5, -10);
-        ctx.lineTo(x + 0.5, height + 10);
-      }
-      for (let y = ((height / 2) % cell) - cell; y <= height; y += cell) {
-        ctx.moveTo(-10, y + 0.5);
-        ctx.lineTo(width + 10, y + 0.5);
-      }
-      ctx.stroke();
-      ctx.globalAlpha = 1;
-
-      const barY = innerBottom - (visualLevel / TICKS) * innerH;
-
-      // monogram
-      const fontSize = Math.round(height * 0.46);
-      ctx.font = `500 ${fontSize}px ${serif}`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      const cx = width / 2;
-      const cy = height / 2 + fontSize * 0.04;
-
-      // outline (the aspiration)
-      ctx.strokeStyle = faint;
-      ctx.lineWidth = 1;
-      ctx.globalAlpha = 0.8;
-      ctx.strokeText("HS", cx, cy);
-      ctx.globalAlpha = 1;
-
-      // solid fill below the bar (what's been earned)
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(-20, barY, width + 40, height - barY + 20);
-      ctx.clip();
-      ctx.fillStyle = ink;
-      ctx.fillText("HS", cx, cy);
-      ctx.restore();
-
-      // left ruler ticks
-      ctx.lineWidth = 1;
-      for (let i = 0; i <= TICKS; i++) {
-        const y = innerBottom - (i / TICKS) * innerH;
-        const passed = i <= visualLevel + 0.001;
-        ctx.strokeStyle = passed ? accent : faint;
-        ctx.globalAlpha = passed ? 0.9 : 0.45;
-        ctx.beginPath();
-        ctx.moveTo(innerLeft - 14, y + 0.5);
-        ctx.lineTo(innerLeft - (i % 5 === 0 ? 0 : 6), y + 0.5);
-        ctx.stroke();
-      }
-      ctx.globalAlpha = 1;
-
-      // the bar
-      ctx.strokeStyle = accent;
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(innerLeft, barY);
-      ctx.lineTo(innerRight, barY);
-      ctx.stroke();
-
-      // crosshair endpoints
-      ctx.lineWidth = 1;
-      for (const ex of [innerLeft, innerRight]) {
-        ctx.beginPath();
-        ctx.moveTo(ex, barY - 5);
-        ctx.lineTo(ex, barY + 5);
-        ctx.stroke();
-      }
-
-      // pulsing carat above the bar during hold (full marks)
-      const pct = Math.round((visualLevel / TICKS) * 100);
-      ctx.font = `400 ${Math.max(10, Math.round(width * 0.028))}px ${mono}`;
-      ctx.textAlign = "right";
-      ctx.textBaseline = "bottom";
-      ctx.fillStyle = accent;
-      ctx.fillText(`${String(pct).padStart(3, "0")}%`, innerRight, barY - 6);
-
-      // caption
-      ctx.textAlign = "left";
-      ctx.fillStyle = faint;
-      const caption =
-        phase === "hold"
-          ? "STANDARD MET — RAISE IT AGAIN"
-          : `RAISING THE BAR · PASS ${String(iteration).padStart(2, "0")}`;
-      ctx.fillText(caption, innerLeft, height - pad * 0.25);
-
-      // subtle blink on the percentage during hold
-      if (phase === "hold") {
-        const blink = (Math.sin(now / 220) + 1) / 2;
-        ctx.globalAlpha = 0.25 + blink * 0.5;
-        ctx.strokeStyle = accent;
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(innerLeft, barY);
-        ctx.lineTo(innerRight, barY);
-        ctx.stroke();
-        ctx.globalAlpha = 1;
-      }
-    };
-
-    const tick = (now: number) => {
-      if (!phaseStart) phaseStart = now;
-      const elapsed = now - phaseStart;
-      let visual = 0;
-
-      switch (phase) {
-        case "rising": {
-          const p = Math.min(elapsed / RISE_MS, 1);
-          visual = p * TICKS;
-          if (p >= 1) {
-            visual = TICKS;
-            phase = "hold";
-            phaseStart = now;
-          }
-          break;
-        }
-        case "hold":
-          visual = TICKS;
-          if (elapsed >= HOLD_MS) {
-            phase = "reset";
-            phaseStart = now;
-          }
-          break;
-        case "reset": {
-          const p = Math.min(elapsed / RESET_MS, 1);
-          visual = TICKS * (1 - easeInOutCubic(p));
-          if (p >= 1) {
-            visual = 0;
-            iteration += 1;
-            phase = "rising";
-            phaseStart = now;
-          }
-          break;
-        }
-      }
-
-      draw(visual, now);
-      rafId = requestAnimationFrame(tick);
-    };
-
-    const start = () => {
-      if (running) return;
-      running = true;
-      phaseStart = 0;
-      rafId = requestAnimationFrame(tick);
-    };
-    const stop = () => {
-      running = false;
-      cancelAnimationFrame(rafId);
-    };
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (reducedMotion) return;
-        if (entry.isIntersecting) start();
-        else stop();
-      },
-      { threshold: 0.1 },
-    );
-
-    const ro = new ResizeObserver(() => {
-      resize();
-      if (reducedMotion) draw(TICKS * 0.7, 0);
+    // Pausing the CSS timeline preserves the exact fill level on re-entry.
+    const observer = new IntersectionObserver(([entry]) => {
+      element.toggleAttribute("data-visible", entry.isIntersecting);
     });
-
-    resize();
-    document.fonts.ready.then(() => {
-      if (reducedMotion) {
-        draw(TICKS * 0.7, 0);
-      } else {
-        observer.observe(container);
-      }
-    });
-
-    ro.observe(container);
-    container.addEventListener("pointermove", onPointerMove);
-    container.addEventListener("pointerleave", onPointerLeave);
-
-    return () => {
-      stop();
-      observer.disconnect();
-      ro.disconnect();
-      container.removeEventListener("pointermove", onPointerMove);
-      container.removeEventListener("pointerleave", onPointerLeave);
-    };
+    element.toggleAttribute("data-ready", true);
+    observer.observe(element);
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <div
-      ref={containerRef}
-      className="relative aspect-square w-full"
-      role="img"
-      aria-label="Animated Higher Standards monogram: a bar rises steadily, filling in the HS mark as the standard is raised"
-    >
-      <canvas ref={canvasRef} className="h-full w-full" />
+    <div ref={frame} className={styles.emblem} data-paused={paused}>
+      <svg
+        role="img"
+        aria-label="Higher Standards monogram with a rising copper bar"
+        viewBox="0 0 480 400"
+        className="block w-full"
+      >
+        <defs>
+          <pattern
+            id={id + "-grid"}
+            width="24"
+            height="24"
+            y="8"
+            patternUnits="userSpaceOnUse"
+          >
+            <path
+              d="M0 24V0H24"
+              fill="none"
+              stroke="#b5997a"
+              strokeWidth="0.8"
+            />
+          </pattern>
+          <radialGradient id={id + "-fade"}>
+            <stop offset="0.45" stopColor="white" />
+            <stop offset="1" stopColor="white" stopOpacity="0" />
+          </radialGradient>
+          <mask id={id + "-paper"}>
+            <rect width="480" height="400" fill={`url(#${id}-fade)`} />
+          </mask>
+          <pattern
+            id={id + "-hatch"}
+            width="5"
+            height="5"
+            patternUnits="userSpaceOnUse"
+            patternTransform="rotate(35)"
+          >
+            <rect width="5" height="5" fill="var(--parchment)" />
+            <path d="M0 0V5" stroke="#bc8a5b" strokeWidth="1.4" />
+          </pattern>
+          <linearGradient id={id + "-ink"} x2="0.9" y2="0.5">
+            <stop stopColor="#241912" />
+            <stop offset="0.32" stopColor="#684127" />
+            <stop offset="0.57" stopColor="#37251a" />
+            <stop offset="1" stopColor="#211914" />
+          </linearGradient>
+          <linearGradient
+            id={id + "-copper"}
+            gradientUnits="userSpaceOnUse"
+            x1="48"
+            x2="432"
+          >
+            <stop stopColor="#944615" />
+            <stop offset="0.24" stopColor="#c17a39" />
+            <stop offset="0.46" stopColor="#f6c484" />
+            <stop offset="0.68" stopColor="#c17a39" />
+            <stop offset="1" stopColor="#944615" />
+          </linearGradient>
+          <linearGradient id={id + "-edge"} x2="0" y2="1">
+            <stop stopColor="#ecad66" />
+            <stop offset="0.18" stopColor="#c17a39" stopOpacity="0.65" />
+            <stop offset="1" stopColor="#8b4513" stopOpacity="0" />
+          </linearGradient>
+          <mask id={id + "-letters"}>
+            <use {...mark} fill="white" stroke="white" strokeWidth="1.5" />
+          </mask>
+        </defs>
+
+        <rect
+          width="480"
+          height="400"
+          fill={`url(#${id}-grid)`}
+          mask={`url(#${id}-paper)`}
+        />
+        <g fill="none" stroke="#ad8861" strokeWidth="0.9">
+          <g opacity="0.48">
+            <circle cx="240" cy="200" r="180" />
+            <circle cx="240" cy="200" r="171" strokeDasharray="1 5" />
+            <path d="M240 4V396M32 200H448" strokeDasharray="5 5" />
+            <path d="M52 111H428M52 289H428M80 76V324M400 76V324" />
+          </g>
+          <path d="M231 20H249M231 380H249M240 14V26M240 374V386" />
+          {[80, 400].map((x) =>
+            [111, 289].map((y) => (
+              <path key={`${x}-${y}`} d={`M${x - 5} ${y}h10m-5 -5v10`} />
+            )),
+          )}
+          {Array.from({ length: 21 }, (_, i) => {
+            const y = 90 + i * 11;
+            const length = i % 5 === 0 ? 14 : 6;
+            return (
+              <path key={y} d={`M26 ${y}h${length}M454 ${y}h-${length}`} />
+            );
+          })}
+        </g>
+
+        <use
+          {...mark}
+          fill={`url(#${id}-hatch)`}
+          stroke="#9a6639"
+          strokeWidth="1.5"
+        />
+        <g mask={`url(#${id}-letters)`}>
+          <g className={styles.rise}>
+            <rect width="480" height="240" fill={`url(#${id}-ink)`} />
+            <rect width="480" height="48" fill={`url(#${id}-edge)`} />
+          </g>
+        </g>
+
+        <g className={styles.rise}>
+          <path d="M48 0H432" stroke="var(--parchment)" strokeWidth="5" />
+          <path d="M48 0H432" stroke={`url(#${id}-copper)`} strokeWidth="3" />
+          <path
+            d="M40 0l7 -7 7 7 -7 7ZM440 0l-7 -7 -7 7 7 7Z"
+            fill="var(--accent)"
+          />
+        </g>
+      </svg>
+
+      <button
+        type="button"
+        className={styles.control}
+        onClick={() => setPaused(!paused)}
+        aria-label={`${paused ? "Resume" : "Pause"} Raising the bar animation`}
+      >
+        <svg
+          width="13"
+          height="13"
+          viewBox="0 0 16 16"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            d={paused ? "M3 2L14 8L3 14Z" : "M3 2H6V14H3ZM10 2H13V14H10Z"}
+          />
+        </svg>
+        Raising the bar
+      </button>
     </div>
   );
 }

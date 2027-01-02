@@ -23,7 +23,7 @@ export default function HomePage() {
           aria-hidden
         />
 
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 pb-14 pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)] lg:gap-20 lg:px-8 lg:pb-16 lg:pt-14">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-6 pb-10 pt-14 md:grid-cols-[minmax(0,1fr)_40%] md:pb-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:gap-10 lg:px-8 lg:pb-16 lg:pt-14">
           <div className="animate-fade-up max-w-3xl">
             <SectionLabel>Kingston, Jamaica · Software design</SectionLabel>
             <h1 className="mt-6 font-serif text-4xl leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-6xl">
@@ -50,7 +50,7 @@ export default function HomePage() {
           </div>
 
           <div
-            className="animate-fade-up hidden lg:block"
+            className="animate-fade-up mx-auto w-full max-w-xs md:max-w-none"
             style={{ animationDelay: "0.25s" }}
           >
             <HeroEmblem />

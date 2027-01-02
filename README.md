@@ -20,6 +20,12 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Studio identity
+
+The homepage uses the `#hs` path in [the studio icon](src/app/icon.svg) for both the engraved outline and the moving fill. Keep that path ID when updating the artwork. [The 512px PNG](src/app/apple-icon.png) is the matching Apple touch icon and Mailflare profile image.
+
+The [signature](email/signature.html) uses live text so the mark and site link remain visible with remote images disabled. To update it, select `hello@higher-standards.com` in Mailflare and paste the HTML into **Settings → Account → Email signature**. Website deployments leave mailbox settings unchanged.
+
 ## Cloudflare release
 
 The public site uses a static Next.js export and the higher-standards-studio Worker. Use Node 24 and npm ci. Run npm run lint and npm run build:cloudflare. The postbuild check asserts the public page list, screenshots and navigation. The Worker handles canonical redirects, the release endpoint, and the ASSETS binding. It never needs a runtime Next.js server. The ordinary npm run build remains available for fallback previews.

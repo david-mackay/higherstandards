@@ -1,6 +1,6 @@
 export const contact = {
   name: "David Mackay",
-  email: "mackaydavid808@gmail.com",
+  email: "hello@higher-standards.com",
   phone: "+1-561-727-6392",
   phoneHref: "tel:+15617276392",
   location: "Kin, JM",
