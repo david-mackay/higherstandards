@@ -53,6 +53,7 @@ const types = {
   txt: "text/plain; charset=utf-8",
   json: "application/json",
   webp: "image/webp",
+  mp4: "video/mp4",
   woff2: "font/woff2",
   png: "image/png",
   svg: "image/svg+xml",

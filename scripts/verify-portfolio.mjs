@@ -21,7 +21,11 @@ const sources = {
   "expo-audio": "david-mackay/expo-two-way-audio-upsampled",
   "liquidity-monitoring": "david-mackay/pool-monitor",
 };
-const slugs = [...Object.keys(screens), ...Object.keys(sources)];
+const slugs = [
+  ...Object.keys(screens),
+  "content-studio",
+  ...Object.keys(sources),
+];
 const read = (path) => readFileSync(join(root, path + ".html"), "utf8");
 assert.deepEqual(
   readdirSync(join(root, "work"))
@@ -99,6 +103,26 @@ assert.match(
 );
 assert(read("work/graider").includes("6790534044"));
 assert(read("work/letters-with-love").includes("6779045724"));
+const studio = read("work/content-studio");
+assert(studio.includes("Blender Cycles") && studio.includes("Unreal Engine"));
+const movie = "/projects/content-studio/for-the-dog.mp4";
+assert(studio.includes(`src="${movie}"`) && studio.includes('preload="none"'));
+const film = readFileSync("public" + movie);
+assert.equal(film.toString("ascii", 4, 8), "ftyp");
+assert(film.length < 4_000_000, "ContentStudio preview is too large");
+for (const name of ["whole", "corner", "eli", "june"]) {
+  const src = "/projects/content-studio/" + name + ".webp";
+  const image = readFileSync("public" + src);
+  assert.equal(image.toString("ascii", 8, 12), "WEBP");
+  assert(image.length < 125_000);
+  if (name !== "june") assert(studio.includes(src));
+  if (name !== "whole") {
+    for (const path of ["index", "work"]) {
+      assert(read(path).includes(src));
+      assert(!read(path).includes("<video"), "Keep video off the gallery");
+    }
+  }
+}
 console.log(
   "Verified projects, navigation, imagery, download links, HS branding and studio email links.",
 );

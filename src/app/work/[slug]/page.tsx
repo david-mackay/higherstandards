@@ -7,6 +7,7 @@ import { ProjectStoryPreview } from "@/components/ProjectStoryPreview";
 import { SectionLabel } from "@/components/SectionLabel";
 import { ProjectNavigator } from "@/components/ProjectNavigator";
 import { EngineeringStudy } from "@/components/EngineeringStudy";
+import { ContentStudioStudy } from "@/components/ContentStudioStudy";
 type Props = { params: Promise<{ slug: string }> };
 export async function generateStaticParams() {
   return getProjectSlugs().map((slug) => ({ slug }));
@@ -20,16 +21,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: p.title + " · Higher Standards",
       description: p.excerpt,
-      images:
-        "beats" in p
-          ? [{ url: p.thumbnail, alt: p.beats[0].alt }]
-          : [{ url: "/apple-icon.png", alt: "Higher Standards" }],
+      images: p.thumbnail
+        ? [{ url: p.thumbnail, alt: "beats" in p ? p.beats[0].alt : p.alt }]
+        : [{ url: "/apple-icon.png", alt: "Higher Standards" }],
     },
   };
 }
 export default async function ProjectPage({ params }: Props) {
   const p = getProject((await params).slug);
   if (!p) notFound();
+  if ("film" in p) return <ContentStudioStudy />;
   if (!("beats" in p)) return <EngineeringStudy project={p} />;
   return (
     <article>

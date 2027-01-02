@@ -241,7 +241,19 @@ export const projects: Project[] = [
     ],
   },
 ];
-const allWork = [...projects, ...engineering];
+export const contentStudio = {
+  slug: "content-studio",
+  title: "ContentStudio",
+  category: "3D animation · Blender & Unreal Engine",
+  excerpt:
+    "We built a production tool for our animated shorts. Follow one classroom scene from a scrap of homework to a goldfish’s reaction.",
+  color: "#82401e",
+  thumbnail: "/projects/content-studio/eli.webp",
+  alt: "Eli making his case to the teacher in Room 12",
+  film: "/projects/content-studio/for-the-dog.mp4",
+};
+
+const allWork = [...projects, contentStudio, ...engineering];
 
 export function getProject(slug: string) {
   return allWork.find((p) => p.slug === slug);
